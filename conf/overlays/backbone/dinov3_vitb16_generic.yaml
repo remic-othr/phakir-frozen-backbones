@@ -1,0 +1,4 @@
+backbone:
+  key: "dinov3_vitb16_generic"
+input:
+  regime: "patch16"

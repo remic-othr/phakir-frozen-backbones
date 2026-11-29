@@ -1,0 +1,4 @@
+backbone:
+  key: "gastronet5m_dinov2_vitb14"
+input:
+  regime: "patch14_bild"

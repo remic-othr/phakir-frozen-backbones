@@ -1,0 +1,4 @@
+backbone:
+  key: "dinov3_vitl16_surgenetxl"
+input:
+  regime: "patch16"

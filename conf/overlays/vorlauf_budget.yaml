@@ -1,0 +1,6 @@
+# Budget pilot: train on rollen.vorlauf.train, observe on video_07 (rollen.vorlauf.observe), at the top rung of the budget ladder.
+data:
+  role: "vorlauf"
+
+budget:
+  seen_images: 10240000

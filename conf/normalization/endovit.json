@@ -1,0 +1,15 @@
+{
+  "mean": [
+    0.3464,
+    0.228,
+    0.2228
+  ],
+  "std": [
+    0.252,
+    0.2128,
+    0.2093
+  ],
+  "input_scale": "0-1",
+  "source": "Endo700k statistics, not ImageNet: args.mean/args.std stored in the EndoViT checkpoint (torch.load(..., weights_only=False)['args']; mean=[0.3464,0.2280,0.2228], std=[0.2520,0.2128,0.2093]), consistent with the Hugging Face model card.",
+  "belegstatus": "belegt"
+}

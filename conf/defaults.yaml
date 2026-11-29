@@ -1,0 +1,222 @@
+# Default configuration (single source of truth).
+# Every key here has a 1:1 counterpart in conf/schema.yaml; a key present in only one of the
+# two is an error (tests/test_config_mirror.py). Overlays set a subset of these keys only.
+
+run:
+  seed: 42
+  name: "baseline"
+  zweck: ""      # purpose of the run; written as MLflow tag
+  evidenz: ""    # evidence path; written as MLflow tag
+  # null -> run_id = "<YYYYMMDDTHHMMSSZ>_<run.name>"; str -> used verbatim as run id and run dir name.
+  id: null
+  # null -> no campaign cell, no MLflow tag "zelle"; str -> cell id from kampagne/plan.py
+  # (e.g. "suche/dinov2_vitb14_reg4_generic/lr1e-4/s1"), written as MLflow tag.
+  zelle: null
+  # null | "auto": resume from `ckpt_last.pt` (else the newest `ckpt_<seen_images>.pt`) in the run
+  # dir; `run.id` must then name the old run dir. Model, optimizer, scheduler and RNG state are
+  # restored and MLflow re-attaches to the existing run. Without a checkpoint training starts at 0.
+  resume: null
+
+# ==============================================================================
+# Paths (nothing is hardcoded in code). The data root is `organized/` (native 1920x1080
+# masks), not `processed/` (fixed at 576x1024, incompatible with the patch-14 regime).
+# ==============================================================================
+paths:
+  data_root: "/workspace/data/organized/PhaKIR/public"
+  split_manifest: "splits/phakir_hidden_v2.json"          # relative to the repository root (the working directory)
+  split_checksums: "splits/phakir_hidden_v2.sha256"
+  normalization_dir: "conf/normalization"
+  foundation_models: "/workspace/foundation_models"
+  fm_weights_legacy: "/workspace/fm_weights"     # EndoViT weights
+  output_root: "outputs"
+  # Cross-run cache directory. File names carry `data.sampler.class_sets_cache_key()` (SHA-256 of
+  # the sorted frame list plus mask decoding mode), so different roles/folds never collide.
+  cache_dir: "outputs/cache"
+
+# ==============================================================================
+# Data
+# ==============================================================================
+data:
+  # null (roles vorlauf | suche | final_hidden) | fold_v01 | fold_v02 | fold_v03 | fold_v04 |
+  # fold_v05 | fold_v07 -- folds only for role=companion (from rollen.companion_folds in the split
+  # manifest); the other roles require fold=null.
+  fold: null
+  # vorlauf:      train = rollen.vorlauf.train, observe = rollen.vorlauf.observe (video_07)
+  # suche:        train = rollen.train_hidden minus rollen.inner_val, observe = rollen.inner_val
+  # final_hidden: train = rollen.train_hidden (7 videos), no observation; test predictions are
+  #               exported afterwards with frozen_backbones.eval.export_predictions
+  # companion:    train = fold.train_final (public companion arm), no observation
+  role: "vorlauf"
+  num_workers: 32       # DataLoader worker processes
+  pin_memory: true
+  # true: set cv2.setNumThreads(1) in each worker (otherwise every worker spawns a thread pool
+  # over all visible CPUs).
+  cv2_single_thread_workers: true
+  # null | int: restrict the TRAINING frame list to the first N frames in manifest order
+  # (deterministic). Smoke/overfit tests only; does not affect observation videos.
+  debug_frames: null
+  # Palette IDs that are scored: all 19, as in the official scorer.
+  evaluated_classes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  num_classes: 19
+
+# ==============================================================================
+# Input resolution. All backbones see the same image: patch16 at 576x1024 (36x64 tokens),
+# patch14 at 574x1022 (41x73 tokens; fm/backbone.py resamples the four taps bilinearly to
+# input.grid). Images are stretched (H and W scaled separately), not padded.
+# ==============================================================================
+input:
+  resolution:
+    patch14_bild: [574, 1022]        # H, W; default for all patch-14 overlays (aspect error 0.15 % vs 16:9)
+    patch14_tokengitter: [504, 896]  # H, W; counter-arm, 36x64 tokens natively
+    patch16: [576, 1024]             # H, W; patch-16 backbones and hierarchical nets (stride-16 stage gives 36x64)
+    # Image-size axis; grid x patch size gives exactly these values.
+    patch16_x15: [864, 1536]         # H, W; 54x96 tokens (aspect 16:9)
+    patch14_x15: [868, 1540]         # H, W; 62x110 tokens
+    patch16_nativ: [1072, 1920]      # H, W; 67x120 tokens, close to native 1920x1080
+    patch14_nativ: [1078, 1918]      # H, W; 77x137 tokens, close to native 1920x1080
+  grid: [36, 64]             # H, W; head token grid, identical for all backbones
+  # Active resolution regime: key under input.resolution (patch14_bild | patch14_tokengitter |
+  # patch16 | patch16_x15 | patch14_x15 | patch16_nativ | patch14_nativ).
+  regime: "patch14_bild"
+
+# ==============================================================================
+# Augmentation
+# ==============================================================================
+augment:
+  hflip_p: 0.5
+  scale_range: [0.5, 2.0]
+  color_jitter: null   # hook in data/augment.py; null = off
+
+# ==============================================================================
+# Sampler: repeat-factor sampling in the sampler, not in the loss.
+# ==============================================================================
+sampler:
+  rfs_t: 0.001
+  keep_empty: true    # empty frames stay in the training set as negatives
+
+# ==============================================================================
+# Backbone
+# ==============================================================================
+backbone:
+  key: "dinov2_vitb14_generic"   # overridden by conf/overlays/backbone/<key>.yaml
+  stage: "frozen"                 # frozen only
+  norm_eval: true                 # norm layers always in eval mode
+  d_model: 256
+  # 1-based block number(s) for the taps. null -> fm.registry.spread_taps(depth). One number
+  # (e.g. [6]) feeds the same block to all four head levels; four numbers are used verbatim.
+  taps: null
+
+# ==============================================================================
+# Head: Mask2Former-style decoder (thin loop over Hugging Face building blocks)
+# ==============================================================================
+head:
+  d_model: 256
+  num_queries: 100
+  decoder_layers: 6
+  ffn_dim: 2048
+  num_heads: 8
+  num_levels: 4
+  mask_dim: 256
+  num_classes: 19
+  deep_supervision: true
+  mask_fusion: "sum_conv3x3"   # mask_features = GN(Conv3x3(sum LN(Proj(tap))))
+  pos_feats: 128
+
+# ==============================================================================
+# Loss: Mask2Former, unchanged
+# ==============================================================================
+loss:
+  class_weight: 2.0
+  mask_weight: 5.0
+  dice_weight: 5.0
+  eos_coef: 0.1
+  num_points: 12544
+  oversample_ratio: 3.0
+  importance_sample_ratio: 0.75
+  matcher:
+    cost_class: 2.0
+    cost_mask: 5.0
+    cost_dice: 5.0
+
+# ==============================================================================
+# Optimization: Mask2Former reference recipe, every value set explicitly
+# ==============================================================================
+optim:
+  lr: 1.0e-4                # base learning rate
+  weight_decay: 0.05
+  wd_norm_embed: 0.0         # weight decay for norm layers and embeddings
+  backbone_lr_mult: 0.1      # LR multiplier for every module with "backbone" in its name
+  clip_grad_norm: 0.01
+  clip_scope: "full_model"
+  schedule: "poly"
+  poly_power: 0.9
+  warmup_images: 0           # no warmup
+  precision: "bf16"
+  betas: [0.9, 0.999]
+
+# ==============================================================================
+# Budget, counted in seen images, not iterations
+# ==============================================================================
+budget:
+  seen_images: 2560000       # 160k iterations x batch 16 (ADE20K recipe)
+  batch_size: 8
+  eval_points: 20            # number of evaluation points over the budget
+  ladder: [320000, 640000, 1280000, 2560000, 5120000, 10240000]   # budgets in seen images
+  # null -> checkpoints only at eval points (`eval.checkpoint_every_eval`). int -> additionally an
+  # atomic intermediate checkpoint `ckpt_last.pt` every this many seen images (only the two
+  # newest are kept; eval-point checkpoints are all kept). `run.resume=auto` continues from it.
+  checkpoint_every_images: 128000
+
+# ==============================================================================
+# Evaluation
+# ==============================================================================
+eval:
+  resolution: [1080, 1920]    # H, W; native PhaKIR resolution
+  top_k: 100
+  # Score threshold applied before merging instances into the PhaKIR PNG. null = no threshold
+  # (all top_k instances are painted); a value drops instances with score (class probability x
+  # mask quality) below it.
+  merge_score_min: 0.5
+  merge_rule: "score_max_query_min"
+  upsample_chunk: 8
+  upsample_dtype: "bfloat16"
+  checkpoint_every_eval: true
+  # Prediction export (frozen_backbones.eval.export_predictions).
+  export:
+    team_name: "baseline"      # directory name in the PhaKIR PNG layout
+
+# ==============================================================================
+# Hardware
+# ==============================================================================
+hardware:
+  tf32: true
+  cudnn_benchmark: false
+  # torch.compile() on model.decoder. With compile, state_dict() keys carry an `_orig_mod.`
+  # prefix; save/load_checkpoint strip it independent of this switch.
+  compile_head: false
+
+# ==============================================================================
+# MLflow
+# ==============================================================================
+mlflow:
+  tracking_uri: ${oc.env:MLFLOW_TRACKING_URI,""}
+  experiment: "baseline"
+  enabled: false
+
+# ==============================================================================
+# Logging
+# ==============================================================================
+logging:
+  level: "INFO"
+  log_every_images: 8000
+
+# ==============================================================================
+# Analysis (code in frozen_backbones.eval.statistik)
+# ==============================================================================
+auswertung:
+  statistik:
+    # Monte-Carlo permutations of the 18 ranks per video (omnibus test).
+    permutation_iters: 100000
+    permutation_seed: 0
+    # Significance level for all tests.
+    alpha: 0.05

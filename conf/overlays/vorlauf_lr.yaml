@@ -1,0 +1,4 @@
+# Learning-rate axis of the pilot. optim.lr is deliberately not set here; pass the grid point per run
+# via dotlist (optim.lr=<value>), otherwise the default of defaults.yaml applies.
+data:
+  role: "vorlauf"

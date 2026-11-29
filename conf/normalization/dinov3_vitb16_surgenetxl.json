@@ -1,0 +1,15 @@
+{
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "input_scale": "0-1",
+  "source": "ImageNet default, adopted from the DINOv2 family (the SurgeNetXL paper gives no DINOv3-specific statistics); web/LVD-1689M line, not SAT-493M. Not verified against the authors' repository.",
+  "belegstatus": "plausibel, nicht belegt"
+}

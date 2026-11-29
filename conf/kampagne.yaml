@@ -1,0 +1,187 @@
+# Campaign plan as data: each entry under `posten` is expanded by frozen_backbones/kampagne/plan.py into run cells (one cell = one training run).
+# No Yamale schema; plan.py checks required fields itself and aborts on error. Roles: frozen_backbones.data.splits.roles();
+# backbone keys: frozen_backbones.fm.registry.
+# soll_gesamt is the planned total number of cells and is checked against the sum of posten.soll (plan.py).
+# ergebnisse: determinations the expansion needs (learning rate per backbone, release of the top classes, final budget),
+# not run states; the origin of each key is noted below.
+soll_gesamt: 372
+
+groessenklassen:
+  S:
+    backbones:
+      - dinov2_vits14_reg4_generic
+      - dinov2_vits14_surgenetxl
+      - dinov3_vits16_generic
+      - dinov3_vits16_surgenetxl
+  B:
+    backbones:
+      - dinov2_vitb14_generic
+      - dinov2_vitb14_reg4_generic
+      - dinov2_vitb14_surgenetxl
+      - dinov3_vitb16_generic
+      - dinov3_vitb16_surgenetxl
+      - mae_vitb16
+      - endovit
+      - gastronet5m_dinov2_vitb14
+  L:
+    backbones:
+      - dinov2_vitl14_reg4_generic
+      - dinov2_vitl14_surgenetxl
+      - dinov3_vitl16_generic
+      - dinov3_vitl16_surgenetxl
+  g:
+    backbones:
+      - dinov2_vitg14_reg4_generic
+    spitze_gestuft: true
+    freigabe_achse: "dinov2"
+  Hplus:
+    backbones:
+      - dinov3_vith16plus_generic
+    spitze_gestuft: true
+    freigabe_achse: "dinov3"
+
+spitze_achsen:
+  dinov2:
+    S: dinov2_vits14_reg4_generic
+    B: dinov2_vitb14_reg4_generic
+    L: dinov2_vitl14_reg4_generic
+    spitze: dinov2_vitg14_reg4_generic
+  dinov3:
+    S: dinov3_vits16_generic
+    B: dinov3_vitb16_generic
+    L: dinov3_vitl16_generic
+    spitze: dinov3_vith16plus_generic
+
+backbone_mengen:
+  lernraten_vertreter:
+    - mae_vitb16
+    - dinov2_vitb14_reg4_generic
+    - dinov3_vitb16_generic
+
+lernraten_gitter: [1.0e-5, 3.16e-5, 1.0e-4, 3.16e-4, 1.0e-3]
+
+companion_folds: [fold_v01, fold_v02, fold_v03, fold_v04, fold_v05, fold_v07]
+
+posten:
+  - id: vorlauf
+    name: "Budget-ladder pilot"
+    rolle: vorlauf
+    backbones: alle
+    overlays: ["{backbone}", "vorlauf_budget.yaml"]
+    seeds: [1]
+    lr: {modus: keine}
+    freigabe_erforderlich: false
+    abschluss: eval_dsc
+    soll: 18
+
+  - id: vorlauf_lr
+    name: "Learning-rate pilot, three representative backbones"
+    rolle: vorlauf
+    backbones: lernraten_vertreter
+    overlays: ["{backbone}", "vorlauf_budget.yaml", "vorlauf_lr.yaml"]
+    seeds: [1]
+    lr: {modus: gitter}
+    freigabe_erforderlich: false
+    abschluss: eval_dsc
+    soll: 15
+
+  - id: suche
+    name: "Learning-rate search on the inner validation video"
+    rolle: suche
+    backbones: alle
+    overlays: ["{backbone}"]
+    seeds: [1]
+    lr: {modus: gitter}
+    freigabe_erforderlich: true
+    blockiert_bis_budget: true
+    abschluss: eval_dsc
+    soll: 90
+
+  - id: messung
+    name: "Measurement on the hidden test set, 3 seeds"
+    rolle: final_hidden
+    backbones: alle
+    overlays: ["{backbone}"]
+    seeds: [1, 2, 3]
+    lr: {modus: aus_suche}
+    freigabe_erforderlich: true
+    abschluss: official_dsc
+    soll: 54
+
+  - id: begleiter
+    name: "Public companion validation, leave-one-video-out folds, fixed learning rate 1e-4"
+    rolle: companion
+    backbones: alle
+    overlays: ["{backbone}"]
+    seeds: [1]
+    lr: {modus: fest, wert: 1.0e-4}
+    folds: companion_folds
+    freigabe_erforderlich: true
+    abschluss: official_dsc
+    soll: 108
+
+  - id: layer
+    name: "Layer sweep, one representative per pretraining method, single taps, companion folds, fixed learning rate 1e-4"
+    rolle: companion
+    backbones: lernraten_vertreter
+    overlays: ["{backbone}"]
+    folds: companion_folds
+    seeds: [1]
+    lr: {modus: fest, wert: 1.0e-4}
+    taps: registry_spread
+    freigabe_erforderlich: false
+    abschluss: official_dsc
+    soll: 72
+
+  - id: gegenarm
+    name: "Token-grid counter-arm, 9 patch-14 models"
+    rolle: final_hidden
+    backbones: patch14
+    overlays: ["{backbone}", "gegenarm_tokengitter.yaml"]
+    seeds: [1]
+    lr: {modus: aus_suche}
+    freigabe_erforderlich: false
+    spitze_ungebunden: true
+    abschluss: official_dsc
+    soll: 9
+
+  - id: aufloesung
+    name: "Image-size axis, three representatives, two rungs"
+    rolle: suche
+    backbones: lernraten_vertreter
+    overlays: ["{backbone}"]
+    sprossen: [x15, nativ]
+    seeds: [1]
+    lr: {modus: aus_suche}
+    freigabe_erforderlich: false
+    abschluss: eval_dsc
+    soll: 6
+
+ergebnisse:
+  # beste_lernrate: per backbone from stage `suche` (five-point grid `lernraten_gitter`, one seed, inner validation
+  # `rollen.inner_val` = video_07, highest DSC at the final budget); feeds `optim.lr` of the stages messung, begleiter (companion),
+  # layer, gegenarm.
+  beste_lernrate:
+    dinov2_vits14_surgenetxl: 1e-05
+    dinov2_vitb14_generic: 1e-05
+    dinov2_vitb14_reg4_generic: 3.16e-05
+    dinov2_vitb14_surgenetxl: 1e-05
+    dinov2_vitl14_reg4_generic: 3.16e-05
+    dinov2_vitl14_surgenetxl: 3.16e-05
+    dinov2_vits14_reg4_generic: 1e-05
+    dinov3_vitb16_generic: 3.16e-05
+    dinov3_vitb16_surgenetxl: 0.000316
+    dinov3_vitl16_generic: 3.16e-05
+    dinov3_vitl16_surgenetxl: 1e-05
+    dinov3_vits16_generic: 3.16e-05
+    dinov3_vits16_surgenetxl: 1e-05
+    endovit: 0.0001
+    gastronet5m_dinov2_vitb14: 3.16e-05
+    mae_vitb16: 0.0001
+  # freigabe_spitze: outcome of the staged release per axis (release only if DSC rises S->B->L on the generic axis with
+  # L-B > delta_DSC); neither axis met it, so ViT-g/14 and ViT-H+/16 were not measured.
+  freigabe_spitze:
+    dinov2: false
+    dinov3: false
+  # budget_seen_images_final: training budget in images seen, fixed after the pilot stage.
+  budget_seen_images_final: 2560000

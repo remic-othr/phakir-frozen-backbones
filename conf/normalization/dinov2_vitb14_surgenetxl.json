@@ -1,0 +1,15 @@
+{
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "input_scale": "0-1",
+  "source": "ImageNet default, as in the unmodified DINOv2 training code (make_normalize_transform() without arguments); SurgeNetXL DINOv2 continuation, not verified against the authors' repository.",
+  "belegstatus": "plausibel, nicht belegt"
+}

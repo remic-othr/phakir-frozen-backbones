@@ -1,0 +1,4 @@
+backbone:
+  key: "dinov2_vits14_reg4_generic"
+input:
+  regime: "patch14_bild"

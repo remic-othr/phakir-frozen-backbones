@@ -1,0 +1,178 @@
+# Yamale schema. Every key has a 1:1 counterpart in conf/defaults.yaml (checked by
+# tests/test_config_mirror.py). All fields are required=False: partial overlays set single
+# keys, and defaults.yaml supplies all values before validation. Validation is always hard.
+run: include('run_schema', required=False)
+paths: include('paths_schema', required=False)
+data: include('data_schema', required=False)
+input: include('input_schema', required=False)
+augment: include('augment_schema', required=False)
+sampler: include('sampler_schema', required=False)
+backbone: include('backbone_schema', required=False)
+head: include('head_schema', required=False)
+loss: include('loss_schema', required=False)
+optim: include('optim_schema', required=False)
+budget: include('budget_schema', required=False)
+eval: include('eval_schema', required=False)
+mlflow: include('mlflow_schema', required=False)
+logging: include('logging_schema', required=False)
+hardware: include('hardware_schema', required=False)
+auswertung: include('auswertung_schema', required=False)
+---
+run_schema:
+  seed: int(required=False, min=0)
+  name: str(required=False)
+  zweck: str(required=False)
+  evidenz: str(required=False)
+  id: any(str(), null(), required=False)
+  zelle: any(str(), null(), required=False)
+  # Only "auto" or null, so a misspelling such as `resume: true` fails loudly.
+  resume: any(enum('auto'), null(), required=False)
+---
+paths_schema:
+  data_root: str(required=False)
+  split_manifest: str(required=False)
+  split_checksums: str(required=False)
+  normalization_dir: str(required=False)
+  foundation_models: str(required=False)
+  fm_weights_legacy: str(required=False)
+  output_root: str(required=False)
+  cache_dir: str(required=False)
+---
+data_schema:
+  fold: enum('fold_v01', 'fold_v02', 'fold_v03', 'fold_v04', 'fold_v05', 'fold_v07', required=False)
+  role: enum('vorlauf', 'suche', 'final_hidden', 'companion', required=False)
+  num_workers: int(required=False, min=0, max=256)
+  pin_memory: bool(required=False)
+  cv2_single_thread_workers: bool(required=False)
+  evaluated_classes: list(int(min=1, max=19), required=False, min=1, max=19)
+  num_classes: int(required=False, min=1, max=19)
+  debug_frames: any(int(min=1), null(), required=False)
+---
+input_schema:
+  resolution: include('input_resolution_schema', required=False)
+  grid: list(int(min=1), required=False, min=2, max=2)
+  regime: enum(
+    'patch16', 'patch14_bild', 'patch14_tokengitter',
+    'patch16_x15', 'patch14_x15', 'patch16_nativ', 'patch14_nativ',
+    required=False)
+---
+input_resolution_schema:
+  patch14_bild: list(int(min=1), required=False, min=2, max=2)
+  patch14_tokengitter: list(int(min=1), required=False, min=2, max=2)
+  patch16: list(int(min=1), required=False, min=2, max=2)
+  patch16_x15: list(int(min=1), required=False, min=2, max=2)
+  patch14_x15: list(int(min=1), required=False, min=2, max=2)
+  patch16_nativ: list(int(min=1), required=False, min=2, max=2)
+  patch14_nativ: list(int(min=1), required=False, min=2, max=2)
+---
+augment_schema:
+  hflip_p: num(required=False, min=0.0, max=1.0)
+  scale_range: list(num(min=0.0), required=False, min=2, max=2)
+  # null = off; otherwise a dict of the four photometric ranges (brightness, contrast, saturation, hue).
+  color_jitter: map(required=False)
+---
+sampler_schema:
+  rfs_t: num(required=False, min=0.0, max=1.0)
+  keep_empty: bool(required=False)
+---
+# Must match frozen_backbones.fm.registry.REGISTRY.keys().
+backbone_schema:
+  key: enum(
+    'dinov2_vitb14_generic', 'dinov2_vits14_surgenetxl', 'dinov2_vitb14_surgenetxl',
+    'dinov2_vitl14_surgenetxl', 'mae_vitb16', 'endovit',
+    'dinov3_vitb16_surgenetxl', 'dinov3_vits16_surgenetxl', 'dinov3_vitl16_surgenetxl',
+    'dinov2_vits14_reg4_generic', 'dinov2_vitb14_reg4_generic',
+    'dinov2_vitl14_reg4_generic', 'dinov2_vitg14_reg4_generic',
+    'gastronet5m_dinov2_vitb14',
+    'dinov3_vits16_generic', 'dinov3_vitb16_generic', 'dinov3_vitl16_generic',
+    'dinov3_vith16plus_generic',
+    required=False)
+  stage: enum('frozen', required=False)
+  norm_eval: bool(required=False)
+  d_model: int(required=False, min=1, max=4096)
+  # 1-based block numbers; the length-1-or-4 rule lives in `fm.registry.resolve_taps_override`.
+  taps: any(list(int(min=1)), null(), required=False)
+---
+head_schema:
+  d_model: int(required=False, min=1, max=4096)
+  num_queries: int(required=False, min=1, max=1000)
+  decoder_layers: int(required=False, min=1, max=64)
+  ffn_dim: int(required=False, min=1, max=16384)
+  num_heads: int(required=False, min=1, max=128)
+  num_levels: int(required=False, min=1, max=16)
+  mask_dim: int(required=False, min=1, max=4096)
+  num_classes: int(required=False, min=1, max=19)
+  deep_supervision: bool(required=False)
+  mask_fusion: enum('sum_conv3x3', required=False)
+  pos_feats: int(required=False, min=1, max=4096)
+---
+loss_schema:
+  class_weight: num(required=False, min=0.0, max=100.0)
+  mask_weight: num(required=False, min=0.0, max=100.0)
+  dice_weight: num(required=False, min=0.0, max=100.0)
+  eos_coef: num(required=False, min=0.0, max=1.0)
+  num_points: int(required=False, min=1, max=1000000)
+  oversample_ratio: num(required=False, min=1.0, max=100.0)
+  importance_sample_ratio: num(required=False, min=0.0, max=1.0)
+  matcher: include('loss_matcher_schema', required=False)
+---
+loss_matcher_schema:
+  cost_class: num(required=False, min=0.0, max=100.0)
+  cost_mask: num(required=False, min=0.0, max=100.0)
+  cost_dice: num(required=False, min=0.0, max=100.0)
+---
+optim_schema:
+  lr: num(required=False, min=1.0e-8, max=1.0)
+  weight_decay: num(required=False, min=0.0, max=1.0)
+  wd_norm_embed: num(required=False, min=0.0, max=1.0)
+  backbone_lr_mult: num(required=False, min=0.0, max=10.0)
+  clip_grad_norm: num(required=False, min=0.0, max=1000.0)
+  clip_scope: enum('full_model', required=False)
+  schedule: enum('poly', required=False)
+  poly_power: num(required=False, min=0.0, max=10.0)
+  warmup_images: int(required=False, min=0)
+  precision: enum('bf16', 'fp32', required=False)
+  betas: list(num(min=0.0, max=1.0), required=False, min=2, max=2)
+---
+budget_schema:
+  seen_images: int(required=False, min=1)
+  batch_size: int(required=False, min=1, max=4096)
+  eval_points: int(required=False, min=1, max=1000)
+  ladder: list(int(min=1), required=False, min=6, max=6)
+  # null | int: interval of intermediate checkpoints.
+  checkpoint_every_images: any(int(min=1), null(), required=False)
+---
+eval_schema:
+  resolution: list(int(min=1), required=False, min=2, max=2)
+  top_k: int(required=False, min=1, max=10000)
+  merge_score_min: any(num(min=0, max=1), null(), required=False)
+  merge_rule: enum('score_max_query_min', required=False)
+  upsample_chunk: int(required=False, min=1, max=1000)
+  upsample_dtype: enum('bfloat16', 'float32', required=False)
+  checkpoint_every_eval: bool(required=False)
+  export: include('export_schema', required=False)
+---
+export_schema:
+  team_name: str(required=False)
+---
+mlflow_schema:
+  tracking_uri: str(required=False)
+  experiment: str(required=False)
+  enabled: bool(required=False)
+---
+logging_schema:
+  level: enum('DEBUG', 'INFO', 'WARNING', 'ERROR', required=False)
+  log_every_images: int(required=False, min=1)
+---
+hardware_schema:
+  tf32: bool(required=False)
+  cudnn_benchmark: bool(required=False)
+  compile_head: bool(required=False)
+---
+auswertung_schema:
+  statistik: include('statistik_schema', required=False)
+
+statistik_schema:
+  permutation_iters: int(required=False, min=1)
+  permutation_seed: int(required=False, min=0)
+  alpha: num(required=False, min=0.0, max=1.0)

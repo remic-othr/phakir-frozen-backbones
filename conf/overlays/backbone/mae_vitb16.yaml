@@ -1,0 +1,4 @@
+backbone:
+  key: "mae_vitb16"
+input:
+  regime: "patch16"

@@ -1,0 +1,8 @@
+{
+  "mean": [0.485, 0.456, 0.406],
+  "std": [0.229, 0.224, 0.225],
+  "input_scale": "0-1",
+  "note": "No explicit normalisation value found in the GastroNet-5M READMEs. The value equals the timm target model of the official loading snippet (timm/vit_base_patch14_dinov2.lvd142m, config.json pretrained_cfg.mean/std) and the default of the unmodified fb-dinov2 training code. No direct evidence for the normalisation used in GastroNet-5M pretraining.",
+  "source": "BONS-AI-TUE-AMC/GastroNetDinov2 README.md (loading snippet on timm/vit_base_patch14_dinov2.lvd142m) and its config.json pretrained_cfg.mean/std, read 2026-09-10",
+  "belegstatus": "plausibel, nicht belegt"
+}

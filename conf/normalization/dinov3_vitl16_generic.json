@@ -1,0 +1,7 @@
+{
+  "mean": [0.485, 0.456, 0.406],
+  "std": [0.229, 0.224, 0.225],
+  "input_scale": "0-1",
+  "source": "facebookresearch/dinov3, dinov3/data/transforms.py, IMAGENET_DEFAULT_MEAN/STD default args of make_normalize_transform(), fetched from raw.githubusercontent.com/facebookresearch/dinov3/main/ 2026-09-10",
+  "belegstatus": "belegt"
+}
