@@ -1,0 +1,1115 @@
+{
+  "dinov2_vitb14_generic": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 86579712,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2994,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2994,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2994,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2994,
+            768
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 86579712,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2305,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov2_vitb14_reg4_generic": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 86582016,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2998,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2998,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2998,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2998,
+            768
+          ]
+        }
+      },
+      "patch14_nativ": {
+        "n_params_backbone": 86582016,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            10554,
+            768
+          ],
+          "blocks.2": [
+            2,
+            10554,
+            768
+          ],
+          "blocks.5": [
+            2,
+            10554,
+            768
+          ],
+          "blocks.8": [
+            2,
+            10554,
+            768
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 86582016,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2309,
+            768
+          ]
+        }
+      },
+      "patch14_x15": {
+        "n_params_backbone": 86582016,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            6825,
+            768
+          ],
+          "blocks.2": [
+            2,
+            6825,
+            768
+          ],
+          "blocks.5": [
+            2,
+            6825,
+            768
+          ],
+          "blocks.8": [
+            2,
+            6825,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov2_vitb14_surgenetxl": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 86579712,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2994,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2994,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2994,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2994,
+            768
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 86579712,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2305,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov2_vitg14_reg4_generic": {
+    "embed_dims": [
+      1536,
+      1536,
+      1536,
+      1536
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 1136483840,
+        "raw_shapes": {
+          "blocks.19": [
+            2,
+            2998,
+            1536
+          ],
+          "blocks.29": [
+            2,
+            2998,
+            1536
+          ],
+          "blocks.39": [
+            2,
+            2998,
+            1536
+          ],
+          "blocks.9": [
+            2,
+            2998,
+            1536
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 1136483840,
+        "raw_shapes": {
+          "blocks.19": [
+            2,
+            2309,
+            1536
+          ],
+          "blocks.29": [
+            2,
+            2309,
+            1536
+          ],
+          "blocks.39": [
+            2,
+            2309,
+            1536
+          ],
+          "blocks.9": [
+            2,
+            2309,
+            1536
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.9",
+      "blocks.19",
+      "blocks.29",
+      "blocks.39"
+    ]
+  },
+  "dinov2_vitl14_reg4_generic": {
+    "embed_dims": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 304370688,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2998,
+            1024
+          ],
+          "blocks.17": [
+            2,
+            2998,
+            1024
+          ],
+          "blocks.23": [
+            2,
+            2998,
+            1024
+          ],
+          "blocks.4": [
+            2,
+            2998,
+            1024
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 304370688,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.17": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.23": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.4": [
+            2,
+            2309,
+            1024
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.4",
+      "blocks.11",
+      "blocks.17",
+      "blocks.23"
+    ]
+  },
+  "dinov2_vitl14_surgenetxl": {
+    "embed_dims": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 304370688,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2998,
+            1024
+          ],
+          "blocks.17": [
+            2,
+            2998,
+            1024
+          ],
+          "blocks.23": [
+            2,
+            2998,
+            1024
+          ],
+          "blocks.4": [
+            2,
+            2998,
+            1024
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 304370688,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.17": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.23": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.4": [
+            2,
+            2309,
+            1024
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.4",
+      "blocks.11",
+      "blocks.17",
+      "blocks.23"
+    ]
+  },
+  "dinov2_vits14_reg4_generic": {
+    "embed_dims": [
+      384,
+      384,
+      384,
+      384
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 22057344,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2998,
+            384
+          ],
+          "blocks.2": [
+            2,
+            2998,
+            384
+          ],
+          "blocks.5": [
+            2,
+            2998,
+            384
+          ],
+          "blocks.8": [
+            2,
+            2998,
+            384
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 22057344,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.2": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.5": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.8": [
+            2,
+            2309,
+            384
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov2_vits14_surgenetxl": {
+    "embed_dims": [
+      384,
+      384,
+      384,
+      384
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 22057344,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2998,
+            384
+          ],
+          "blocks.2": [
+            2,
+            2998,
+            384
+          ],
+          "blocks.5": [
+            2,
+            2998,
+            384
+          ],
+          "blocks.8": [
+            2,
+            2998,
+            384
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 22057344,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.2": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.5": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.8": [
+            2,
+            2309,
+            384
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov3_vitb16_generic": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 85659648,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2309,
+            768
+          ]
+        }
+      },
+      "patch16_nativ": {
+        "n_params_backbone": 85659648,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            8045,
+            768
+          ],
+          "blocks.2": [
+            2,
+            8045,
+            768
+          ],
+          "blocks.5": [
+            2,
+            8045,
+            768
+          ],
+          "blocks.8": [
+            2,
+            8045,
+            768
+          ]
+        }
+      },
+      "patch16_x15": {
+        "n_params_backbone": 85659648,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            5189,
+            768
+          ],
+          "blocks.2": [
+            2,
+            5189,
+            768
+          ],
+          "blocks.5": [
+            2,
+            5189,
+            768
+          ],
+          "blocks.8": [
+            2,
+            5189,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov3_vitb16_surgenetxl": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 85656576,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2305,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov3_vith16plus_generic": {
+    "embed_dims": [
+      1280,
+      1280,
+      1280,
+      1280
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 840591360,
+        "raw_shapes": {
+          "blocks.15": [
+            2,
+            2309,
+            1280
+          ],
+          "blocks.23": [
+            2,
+            2309,
+            1280
+          ],
+          "blocks.31": [
+            2,
+            2309,
+            1280
+          ],
+          "blocks.7": [
+            2,
+            2309,
+            1280
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.7",
+      "blocks.15",
+      "blocks.23",
+      "blocks.31"
+    ]
+  },
+  "dinov3_vitl16_generic": {
+    "embed_dims": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 303128576,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.17": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.23": [
+            2,
+            2309,
+            1024
+          ],
+          "blocks.4": [
+            2,
+            2309,
+            1024
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.4",
+      "blocks.11",
+      "blocks.17",
+      "blocks.23"
+    ]
+  },
+  "dinov3_vitl16_surgenetxl": {
+    "embed_dims": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 303124480,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2305,
+            1024
+          ],
+          "blocks.17": [
+            2,
+            2305,
+            1024
+          ],
+          "blocks.23": [
+            2,
+            2305,
+            1024
+          ],
+          "blocks.4": [
+            2,
+            2305,
+            1024
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.4",
+      "blocks.11",
+      "blocks.17",
+      "blocks.23"
+    ]
+  },
+  "dinov3_vits16_generic": {
+    "embed_dims": [
+      384,
+      384,
+      384,
+      384
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 21596160,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.2": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.5": [
+            2,
+            2309,
+            384
+          ],
+          "blocks.8": [
+            2,
+            2309,
+            384
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "dinov3_vits16_surgenetxl": {
+    "embed_dims": [
+      384,
+      384,
+      384,
+      384
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 21594624,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2305,
+            384
+          ],
+          "blocks.2": [
+            2,
+            2305,
+            384
+          ],
+          "blocks.5": [
+            2,
+            2305,
+            384
+          ],
+          "blocks.8": [
+            2,
+            2305,
+            384
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "endovit": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 85798656,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2305,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "gastronet5m_dinov2_vitb14": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch14_bild": {
+        "n_params_backbone": 85972992,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2998,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2998,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2998,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2998,
+            768
+          ]
+        }
+      },
+      "patch14_tokengitter": {
+        "n_params_backbone": 85972992,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2309,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2309,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  },
+  "mae_vitb16": {
+    "embed_dims": [
+      768,
+      768,
+      768,
+      768
+    ],
+    "regimes": {
+      "patch16": {
+        "n_params_backbone": 85798656,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.2": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.5": [
+            2,
+            2305,
+            768
+          ],
+          "blocks.8": [
+            2,
+            2305,
+            768
+          ]
+        }
+      },
+      "patch16_nativ": {
+        "n_params_backbone": 85798656,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            8041,
+            768
+          ],
+          "blocks.2": [
+            2,
+            8041,
+            768
+          ],
+          "blocks.5": [
+            2,
+            8041,
+            768
+          ],
+          "blocks.8": [
+            2,
+            8041,
+            768
+          ]
+        }
+      },
+      "patch16_x15": {
+        "n_params_backbone": 85798656,
+        "raw_shapes": {
+          "blocks.11": [
+            2,
+            5185,
+            768
+          ],
+          "blocks.2": [
+            2,
+            5185,
+            768
+          ],
+          "blocks.5": [
+            2,
+            5185,
+            768
+          ],
+          "blocks.8": [
+            2,
+            5185,
+            768
+          ]
+        }
+      }
+    },
+    "tap_modules": [
+      "blocks.2",
+      "blocks.5",
+      "blocks.8",
+      "blocks.11"
+    ]
+  }
+}
