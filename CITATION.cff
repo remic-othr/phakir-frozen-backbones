@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "phakir-frozen-backbones: Sixteen frozen ViTs under one Mask2Former head on PhaKIR instrument instance segmentation"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/remic-othr/phakir-frozen-backbones"
+authors:
+  - family-names: Klausmann
+    given-names: Leonard
+    orcid: "https://orcid.org/0009-0003-8628-7195"
+    affiliation: "Regensburg Medical Image Computing (ReMIC), OTH Regensburg"
+  - family-names: Rückert
+    given-names: Tobias
+    orcid: "https://orcid.org/0009-0005-0628-1979"
+    affiliation: "Regensburg Medical Image Computing (ReMIC), OTH Regensburg"
+  - family-names: Palm
+    given-names: Christoph
+    orcid: "https://orcid.org/0000-0001-9468-2871"
+    affiliation: "Regensburg Medical Image Computing (ReMIC), OTH Regensburg"
+preferred-citation:
+  type: conference-paper
+  title: "Does surgical pretraining help a frozen backbone? Sixteen frozen ViTs under one Mask2Former head on PhaKIR instrument instance segmentation"
+  authors:
+    - family-names: Klausmann
+      given-names: Leonard
+      orcid: "https://orcid.org/0009-0003-8628-7195"
+    - family-names: Rückert
+      given-names: Tobias
+      orcid: "https://orcid.org/0009-0005-0628-1979"
+    - family-names: Palm
+      given-names: Christoph
+      orcid: "https://orcid.org/0000-0001-9468-2871"
+  conference:
+    name: "Medical Imaging with Deep Learning (MIDL)"
+  year: 2027
+  notes: "Under review."
