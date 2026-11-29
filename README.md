@@ -1,7 +1,5 @@
-# phakir-frozen-backbones
-
-Code for *Does surgical pretraining help a frozen backbone? Sixteen frozen ViTs under one
-Mask2Former head on PhaKIR instrument instance segmentation* (MIDL 2027, under review).
+# *Does surgical pretraining help a frozen backbone? Sixteen frozen ViTs under one Mask2Former head on PhaKIR instrument instance segmentation* 
+(MIDL 2027, under review).
 
 Sixteen frozen self-supervised ViT backbones (MAE, DINOv2, DINOv3; generic and surgical
 pretraining) are compared under one Mask2Former-style head, one training budget and one
