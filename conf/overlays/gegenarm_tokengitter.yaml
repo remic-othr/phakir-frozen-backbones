@@ -1,0 +1,4 @@
+# Counter-arm: token-grid regime (504x896, 36x64 tokens natively) for the six DINOv2 patch-14 arms of contrast R2.
+# Sets only input.regime; list it AFTER the backbone overlay (later overlays win). Patch-16 backbones fail the divisibility guard in fm/backbone.py.
+input:
+  regime: "patch14_tokengitter"

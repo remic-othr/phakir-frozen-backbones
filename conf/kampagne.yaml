@@ -1,0 +1,104 @@
+# Campaign plan as data: each entry under `posten` is expanded by frozen_backbones/kampagne/plan.py into run cells (one cell = one training run).
+# No Yamale schema; plan.py checks required fields itself and aborts on error. Roles: frozen_backbones.data.splits.roles();
+# backbone keys: frozen_backbones.fm.registry.
+# soll_gesamt is the planned total number of cells and is checked against the sum of posten.soll (plan.py).
+# Training budget (budget.seen_images) and every other training setting come from conf/defaults.yaml.
+soll_gesamt: 302
+
+groessenklassen:
+  S:
+    backbones:
+      - dinov2_vits14_reg4_generic
+      - dinov2_vits14_surgenetxl
+      - dinov3_vits16_generic
+      - dinov3_vits16_surgenetxl
+  B:
+    backbones:
+      - dinov2_vitb14_generic
+      - dinov2_vitb14_reg4_generic
+      - dinov2_vitb14_surgenetxl
+      - dinov3_vitb16_generic
+      - dinov3_vitb16_surgenetxl
+      - mae_vitb16
+      - endovit
+      - gastronet5m_dinov2_vitb14
+  L:
+    backbones:
+      - dinov2_vitl14_reg4_generic
+      - dinov2_vitl14_surgenetxl
+      - dinov3_vitl16_generic
+      - dinov3_vitl16_surgenetxl
+
+backbone_mengen:
+  # One representative per pretraining method, for the layer sweep.
+  layer_vertreter:
+    - mae_vitb16
+    - dinov2_vitb14_reg4_generic
+    - dinov3_vitb16_generic
+  # The six DINOv2 patch-14 arms of contrast R2 (generic reg4 vs. SurgeNetXL, S/B/L), for the token-grid counter-arm.
+  gegenarm_r2:
+    - dinov2_vits14_reg4_generic
+    - dinov2_vitb14_reg4_generic
+    - dinov2_vitl14_reg4_generic
+    - dinov2_vits14_surgenetxl
+    - dinov2_vitb14_surgenetxl
+    - dinov2_vitl14_surgenetxl
+
+lernraten_gitter: [1.0e-5, 3.16e-5, 1.0e-4, 3.16e-4, 1.0e-3]
+
+companion_folds: [fold_v01, fold_v02, fold_v03, fold_v04, fold_v05, fold_v07]
+
+# lr.modus: gitter    one cell per value of `lernraten_gitter`
+#           fest      the value `lr.wert`
+#           parameter no learning rate in the cell: the caller passes `--set optim.lr=<value>`; without it the default of
+#                     conf/defaults.yaml applies.
+posten:
+  - id: suche
+    name: "Learning-rate search on the inner validation video"
+    # The learning rate of a backbone is the grid value with the best mean rank over DSC, mAP and HD95 on the inner
+    # validation video (rollen.inner_val); ties are broken by DSC.
+    rolle: suche
+    backbones: alle
+    overlays: ["{backbone}"]
+    seeds: [1]
+    lr: {modus: gitter}
+    soll: 80
+
+  - id: messung
+    name: "Measurement on the hidden test set, 3 seeds"
+    rolle: final_hidden
+    backbones: alle
+    overlays: ["{backbone}"]
+    seeds: [1, 2, 3]
+    lr: {modus: parameter}
+    soll: 48
+
+  - id: begleiter
+    name: "Public companion validation, leave-one-video-out folds, fixed learning rate 1e-4"
+    rolle: companion
+    backbones: alle
+    overlays: ["{backbone}"]
+    seeds: [1]
+    lr: {modus: fest, wert: 1.0e-4}
+    folds: companion_folds
+    soll: 96
+
+  - id: layer
+    name: "Layer sweep, one representative per pretraining method, single taps, companion folds, fixed learning rate 1e-4"
+    rolle: companion
+    backbones: layer_vertreter
+    overlays: ["{backbone}"]
+    folds: companion_folds
+    seeds: [1]
+    lr: {modus: fest, wert: 1.0e-4}
+    taps: registry_spread
+    soll: 72
+
+  - id: gegenarm
+    name: "Token-grid counter-arm for contrast R2, six DINOv2 patch-14 arms"
+    rolle: final_hidden
+    backbones: gegenarm_r2
+    overlays: ["{backbone}", "gegenarm_tokengitter.yaml"]
+    seeds: [1]
+    lr: {modus: parameter}
+    soll: 6

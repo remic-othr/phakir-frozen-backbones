@@ -1,0 +1,4 @@
+backbone:
+  key: "dinov2_vitb14_surgenetxl"
+input:
+  regime: "patch14_bild"

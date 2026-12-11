@@ -1,0 +1,4 @@
+backbone:
+  key: "endovit"
+input:
+  regime: "patch16"

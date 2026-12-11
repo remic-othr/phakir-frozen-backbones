@@ -1,0 +1,17 @@
+outputs/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+weights/**
+!weights/SHA256SUMS
+!weights/README.md
+
+# LaTeX sources of the tables are not part of the release
+results/tables/*.tex

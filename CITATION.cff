@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "phakir-frozen-backbones: code and configuration of \"Does Surgical Pretraining Help a Frozen Backbone? A Grid of Sixteen Vision Backbones for Instrument Instance Segmentation on PhaKIR\""
+version: "1.0.0"
+date-released: "2026-12-12"
+url: "https://github.com/remic-othr/phakir-frozen-backbones"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/remic-othr/phakir-frozen-backbones"
+authors:
+  - family-names: Klausmann
+    given-names: Leonard
+    orcid: "https://orcid.org/0009-0003-8628-7195"
+    affiliation: "Regensburg Medical Image Computing (ReMIC), OTH Regensburg; Regensburg Center of Health Sciences and Technology (RCHST), OTH Regensburg"
+  - family-names: Rückert
+    given-names: Tobias
+    orcid: "https://orcid.org/0009-0005-0628-1979"
+    affiliation: "Regensburg Medical Image Computing (ReMIC), OTH Regensburg; AKTORmed Robotic Surgery, Neutraubling"
+  - family-names: Palm
+    given-names: Christoph
+    orcid: "https://orcid.org/0000-0001-9468-2871"
+    affiliation: "Regensburg Medical Image Computing (ReMIC), OTH Regensburg; Regensburg Center of Health Sciences and Technology (RCHST), OTH Regensburg"
+preferred-citation:
+  type: conference-paper
+  title: "Does Surgical Pretraining Help a Frozen Backbone? A Grid of Sixteen Vision Backbones for Instrument Instance Segmentation on PhaKIR"
+  authors:
+    - family-names: Klausmann
+      given-names: Leonard
+      orcid: "https://orcid.org/0009-0003-8628-7195"
+    - family-names: Rückert
+      given-names: Tobias
+      orcid: "https://orcid.org/0009-0005-0628-1979"
+    - family-names: Palm
+      given-names: Christoph
+      orcid: "https://orcid.org/0000-0001-9468-2871"
+  conference:
+    name: "Medical Imaging with Deep Learning (MIDL)"
+  year: 2027
+  notes: "Under review."
